@@ -1,5 +1,5 @@
 // Flutter imports:
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 // Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../boorus/engine/providers.dart';
 import '../../../../configs/config/providers.dart';
 import '../../../../router.dart';
+import '../../../unified/unified_search_page.dart';
 import '../routes/params.dart';
 
 class SearchPage extends ConsumerWidget {
@@ -22,9 +23,28 @@ class SearchPage extends ConsumerWidget {
         InheritedInitialSearchQuery.maybeOf(context)?.params ??
         const SearchParams();
 
-    return builder != null
+    final page = builder != null
         ? builder(context, params)
         : const UnimplementedPage();
+
+    return Stack(
+      children: [
+        page,
+        Positioned(
+          left: 16,
+          bottom: 16,
+          child: FloatingActionButton.small(
+            heroTag: null,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const UnifiedSearchPage(),
+              ),
+            ),
+            child: const Icon(Icons.travel_explore),
+          ),
+        ),
+      ],
+    );
   }
 }
 
