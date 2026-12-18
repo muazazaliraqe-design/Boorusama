@@ -72,43 +72,4 @@ extensions.configure<ApplicationExtension> {
    
     buildTypes {
         release {
-            signingConfig = if (hasValidKeystore) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
-            ndk {
-                debugSymbolLevel = "SYMBOL_TABLE"
-                if (!splitPerAbi) {
-                    abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
-                }
-            }
-        }
-    }
-
-    flavorDimensions.add("boorusama")
-
-    productFlavors {
-        create("dev") {
-            dimension = "boorusama"
-            resValue("string", "app_name", "Boorusama Dev")
-            applicationIdSuffix = ".dev"
-            versionNameSuffix = "-dev"
-        }
-
-        create("prod") {
-            dimension = "boorusama"
-            resValue("string", "app_name", "Boorusama")
-        }
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
-    }
-}
-
-flutter {
-    source = "../.."
-}
-
-dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
-}
+            signingConfig = if (hasValidKeystore) signingConfigs.getByName("release"
