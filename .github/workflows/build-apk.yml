@@ -26,6 +26,15 @@ jobs:
       - name: Init
         run: bash ./init.sh
 
+      - name: Prepare env
+        run: |
+          [ -f .env ] || cp .env.example .env
+          if grep -q '^REVENUECAT_GOOGLE_API_KEY=' .env; then
+            sed -i 's|^REVENUECAT_GOOGLE_API_KEY=.*|REVENUECAT_GOOGLE_API_KEY=dummy|' .env
+          else
+            echo 'REVENUECAT_GOOGLE_API_KEY=dummy' >> .env
+          fi
+
       - name: Build APK
         run: bash ./build.sh apk --flavor prod
 
